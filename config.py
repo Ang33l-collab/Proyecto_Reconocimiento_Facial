@@ -3,27 +3,29 @@ import os
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Base de datos
-RUTA_DB = os.path.join(BASE_DIR, "database", "control_acceso.db")
+DIR_DB = os.path.join(BASE_DIR, "database")
+os.makedirs(DIR_DB, exist_ok=True)          # <-- crea la carpeta si no existe
+RUTA_DB = os.path.join(DIR_DB, "control_acceso.db")
 
 # Modelos
 MODELO_DETECTOR = os.path.join(BASE_DIR, "modelos", "face_detection_yunet_2023mar.onnx")
 MODELO_RECONOCEDOR = os.path.join(BASE_DIR, "modelos", "face_recognition_sface_2021dec.onnx")
 
-# Cámara
-CAMARA_INDICE = 2
+# Cámara (la integrada de la laptop suele ser el índice 0)
+CAMARA_INDICE = 0                            # <-- antes era 2
 ANCHO = 640
 ALTO = 480
 
 # Detección y reconocimiento
-UMBRAL_DETECCION = 0.6      # confianza mínima de YuNet
+UMBRAL_DETECCION = 0.6
 UMBRAL_SIMILITUD = 0.60
-FRAMES_CONFIRMACION = 3     # coincidencias iguales requeridas...
-VENTANA_FRAMES = 5          # ...dentro de los últimos N frames
+FRAMES_CONFIRMACION = 3
+VENTANA_FRAMES = 5
 CAPTURAS_REGISTRO = 15
-TAM_MIN_ROSTRO = 80          # ancho mínimo del rostro (px) para aceptar una captura
-CONFIANZA_REGISTRO = 0.9     # confianza mínima de YuNet al registrar
+TAM_MIN_ROSTRO = 80
+CONFIANZA_REGISTRO = 0.9
 
-ENFRIAMIENTO_SEG = 10   # segundos antes de volver a registrar a la misma persona
-TOP_K = 3                  # promedio de los K mejores vectores por persona
-FRAMES_EXTERNO = 4         # frames necesarios para declarar EXTERNO
-CONFIANZA_RECONOCER = 0.80 # confianza mínima de YuNet para intentar reconocer
+ENFRIAMIENTO_SEG = 10
+TOP_K = 3
+FRAMES_EXTERNO = 4
+CONFIANZA_RECONOCER = 0.80

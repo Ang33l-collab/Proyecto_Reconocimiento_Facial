@@ -1,0 +1,15 @@
+# Datos personales y biométricos
+database/*.db
+alumnos/
+reportes/
+*.jpg
+*.png
+
+# Python
+__pycache__/
+*.pyc
+ProyectoRF/
+Proyecto/
+venv/
+.venv/
+.env
